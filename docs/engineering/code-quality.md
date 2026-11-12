@@ -2,20 +2,25 @@
 
 ## Purpose
 
-These standards keep the Vendrith AI application consistent and make local quality checks repeatable before changes are integrated.
+These standards keep Vendrith AI consistent and make local quality checks repeatable before changes are integrated.
 
-## Required local checks
+## Required verification
 
-Run the aggregate quality gate before considering a change ready:
+Run the aggregate verification gate before considering a change ready:
 
 ```bash
-npm run check
-npm run build
-npm audit --audit-level=low
-git diff --check
+npm run verify
 ```
 
-`npm run check` runs Prettier verification, ESLint, and TypeScript type-checking in sequence. `npm run build` verifies that Next.js can produce the optimized production build. Dependency audit and whitespace checks are separate gates.
+The aggregate command runs, in order:
+
+1. `npm run check` — Prettier verification, ESLint, and TypeScript strict type-checking.
+2. `npm run test` — Vitest unit and component tests.
+3. `npm run test:e2e` — Playwright browser end-to-end tests.
+4. `npm run build` — optimized Next.js production build.
+5. `npm audit --audit-level=low` — dependency vulnerability audit.
+
+Use `git diff --check` as an additional pre-commit whitespace check. Individual commands are documented in [Testing and CI Foundation](testing.md).
 
 ## Formatting
 
@@ -39,6 +44,8 @@ git diff --check
 - Console output is discouraged; `console.warn` and `console.error` remain available for intentional diagnostics.
 - Prettier-conflicting stylistic lint rules are disabled.
 
-## Testing and automation status
+## Test and CI status
 
-The current scaffold does not yet contain an implemented unit or end-to-end test suite, and no CI workflow has been established. Do not interpret a passing `npm run check` or production build as feature-level test coverage. Add appropriate tests and CI enforcement as those systems are introduced in later phases.
+The repository has Vitest unit/component tests, Playwright browser tests, and a GitHub Actions workflow. A successful CI run verifies the configured checks for that commit; it does not imply that every future feature or integration is covered. Add focused tests alongside new behavior and keep tests deterministic.
+
+The CI workflow is a reporting gate. Requiring it before merges needs a separate GitHub branch-protection rule or ruleset; that repository setting is not changed by this project phase.
