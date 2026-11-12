@@ -42,7 +42,9 @@ describe("Vendrith AI home page", () => {
 
       expect(heading).toBeInTheDocument();
       expect(
-        within(heading.parentElement as HTMLElement).getByText(/4 specialist roles/),
+        within(heading.closest("article") as HTMLElement).getByText(
+          /4 specialist roles/,
+        ),
       ).toBeInTheDocument();
     }
 
