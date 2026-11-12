@@ -1,11 +1,4 @@
-const departments = [
-  { name: "Engineering", roles: 4 },
-  { name: "Infrastructure", roles: 4 },
-  { name: "Security & Quality", roles: 4 },
-  { name: "Research & Intelligence", roles: 4 },
-  { name: "Product & Design", roles: 4 },
-  { name: "Business & Operations", roles: 4 },
-];
+import { specialistDepartments } from "../modules/organization";
 
 export default function HomePage() {
   return (
@@ -52,14 +45,15 @@ export default function HomePage() {
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {departments.map((department) => (
+          {specialistDepartments.map((department) => (
             <article
-              key={department.name}
+              key={department.id}
               className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5"
             >
               <h3 className="font-medium">{department.name}</h3>
               <p className="mt-2 text-sm text-[var(--muted)]">
-                {department.roles} specialist roles · Not yet provisioned as agents
+                {department.specialistRoleCount} specialist roles · Not yet provisioned
+                as agents
               </p>
             </article>
           ))}

@@ -1,7 +1,7 @@
 # Module Boundaries and Responsibilities
 
 **Status:** Accepted blueprint (Phase 0)  
-**Implementation status:** Planned; modules are not yet scaffolded.
+**Implementation status:** Organization domain module implemented; the remaining seven domain boundaries are approved and will be scaffolded with their first real domain artifacts.
 
 ## Application layers
 
@@ -37,4 +37,11 @@
 
 ## Suggested implementation shape
 
-The eventual repository layout must follow actual Next.js conventions and tested import boundaries. Avoid empty placeholder folders. A modular monolith is the initial deployment unit; the worker is the separately planned execution unit.
+Use a modular monolith and create layers only when required by concrete behavior:
+
+- `domain/`: owned entities, value objects, and domain rules.
+- `application/`: use cases and orchestration contracts.
+- `contracts/`: stable public types or ports consumed outside the module.
+- `infrastructure/`: provider or persistence adapters owned by the module.
+
+Each implemented module exposes a narrow public `index.ts` entry point. Avoid empty placeholder folders and premature infrastructure layers. The worker remains a separately planned execution unit.
