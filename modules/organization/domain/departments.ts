@@ -1,30 +1,41 @@
-export type SpecialistDepartment = {
+export type ProductionSkill = {
   readonly id: string;
   readonly name: string;
-  readonly specialistRoleCount: number;
+  readonly responsibility: string;
 };
 
-export const specialistDepartments: readonly SpecialistDepartment[] = [
-  { id: "engineering", name: "Engineering", specialistRoleCount: 4 },
-  { id: "infrastructure", name: "Infrastructure", specialistRoleCount: 4 },
-  {
-    id: "security-quality",
-    name: "Security & Quality",
-    specialistRoleCount: 4,
-  },
-  {
-    id: "research-intelligence",
-    name: "Research & Intelligence",
-    specialistRoleCount: 4,
-  },
-  {
-    id: "product-design",
-    name: "Product & Design",
-    specialistRoleCount: 4,
-  },
-  {
-    id: "business-operations",
-    name: "Business & Operations",
-    specialistRoleCount: 4,
-  },
-];
+export type AssetProductionAgent = {
+  readonly id: "asset-production-agent";
+  readonly name: "Asset Production Agent";
+  readonly execution: "sequential";
+  readonly skills: readonly ProductionSkill[];
+};
+
+export const assetProductionAgent: AssetProductionAgent = {
+  id: "asset-production-agent",
+  name: "Asset Production Agent",
+  execution: "sequential",
+  skills: [
+    {
+      id: "design-brief",
+      name: "Design & Brief",
+      responsibility:
+        "Turn owner requests into production briefs and acceptance criteria.",
+    },
+    {
+      id: "asset-creation",
+      name: "Asset Creation",
+      responsibility: "Create assets using the configured generation model.",
+    },
+    {
+      id: "asset-engineering",
+      name: "Asset Engineering",
+      responsibility: "Validate asset formats, dimensions, metadata, and integrity.",
+    },
+    {
+      id: "quality-assurance",
+      name: "Quality Assurance",
+      responsibility: "Run automated checks and prepare independent visual review.",
+    },
+  ],
+};

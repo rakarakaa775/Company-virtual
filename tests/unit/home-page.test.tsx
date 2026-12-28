@@ -1,55 +1,64 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import HomePage from "../../app/page";
 
-describe("Vendrith AI home page", () => {
-  it("shows the product identity and organization totals", () => {
-    render(<HomePage />);
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
+describe("Vendrith AI home page", () => {
+  it("shows the product identity and single-agent production overview", async () => {
+    vi.stubEnv("VENDRITH_ASSET_STORAGE_DIR", "");
+    render(await HomePage());
     expect(
       screen.getByRole("heading", { level: 1, name: "Vendrith AI" }),
     ).toBeInTheDocument();
-
-    expect(screen.getByText("Foundation roles")).toBeInTheDocument();
-    expect(screen.getByText("Specialist roles")).toBeInTheDocument();
-    expect(screen.getByText("Total role definitions")).toBeInTheDocument();
+    expect(screen.getByText("Production agents")).toBeInTheDocument();
+    expect(screen.getByText("Sequential skills")).toBeInTheDocument();
+    expect(screen.getByText("Final authority")).toBeInTheDocument();
   });
 
-  it("shows all six specialist departments with four roles each", () => {
-    render(<HomePage />);
-
-    const departmentSection = screen
-      .getByRole("heading", { level: 2, name: "Specialist departments" })
+  it("shows the four sequential production skills", async () => {
+    vi.stubEnv("VENDRITH_ASSET_STORAGE_DIR", "");
+    render(await HomePage());
+    const section = screen
+      .getByRole("heading", { level: 2, name: "Asset production workflow" })
       .closest("section");
-
-    expect(departmentSection).not.toBeNull();
-
-    const departmentNames = [
-      "Engineering",
-      "Infrastructure",
-      "Security & Quality",
-      "Research & Intelligence",
-      "Product & Design",
-      "Business & Operations",
-    ];
-
-    for (const name of departmentNames) {
-      const heading = within(departmentSection as HTMLElement).getByRole("heading", {
-        level: 3,
-        name,
-      });
-
-      expect(heading).toBeInTheDocument();
+    expect(section).not.toBeNull();
+    for (const name of [
+      "Design & Brief",
+      "Asset Creation",
+      "Asset Engineering",
+      "Quality Assurance",
+    ]) {
       expect(
-        within(heading.closest("article") as HTMLElement).getByText(
-          /4 specialist roles/,
-        ),
+        within(section as HTMLElement).getByRole("heading", { level: 3, name }),
       ).toBeInTheDocument();
     }
+    expect(within(section as HTMLElement).getAllByRole("article")).toHaveLength(4);
+  });
 
+  it("shows a clear empty configuration state without inventing production data", async () => {
+    vi.stubEnv("VENDRITH_ASSET_STORAGE_DIR", "");
+    render(await HomePage());
     expect(
-      within(departmentSection as HTMLElement).getAllByRole("article"),
-    ).toHaveLength(6);
+      screen.getByRole("heading", { level: 2, name: "Production dashboard" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Storage not configured")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Production records are not connected/i),
+    ).toBeInTheDocument();
+  });
+
+  it("states that owner approval is required", async () => {
+    vi.stubEnv("VENDRITH_ASSET_STORAGE_DIR", "");
+    render(await HomePage());
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Owner approval" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/final acceptance remains with the owner/i),
+    ).toBeInTheDocument();
   });
 });

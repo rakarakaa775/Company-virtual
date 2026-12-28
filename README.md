@@ -1,60 +1,60 @@
 # Vendrith AI
 
-Private, single-owner virtual AI headquarters combining a professional dashboard with a future interactive 3D Virtual Office.
+Private, owner-governed AI asset-production workspace for Vendrith.
 
 ## Current status
 
-Phase 0 — Project Foundation. The repository contains the Next.js application scaffold, approved architecture and organization documentation, a modular organization domain catalog, the initial design system, unit/component tests, browser E2E tests, and GitHub Actions CI.
+The repository contains the Next.js application foundation, a reusable UI layer,
+a single Asset Production Agent definition with four sequential production skills,
+unit/component tests, browser E2E tests, and GitHub Actions CI.
 
-No hosted services, database, AI provider, or deployment target is connected. The Virtual Office is not implemented yet.
+A minimal sequential agent runtime is implemented with per-skill timeout,
+cancellation, stop-on-failure behavior, and in-memory stage results. Design &
+Brief validates asset requirements and creates acceptance criteria. Asset
+Creation now has a provider-neutral adapter contract that builds a generation
+prompt from the approved brief and preserves the returned bytes and provider/model
+metadata. No image-generation provider is connected yet. Ollama, persistent run
+history, asset library, automated QA, and approval persistence remain unimplemented.
 
-## Organization
+## Production model
 
-- 6 Foundation Roles
-- 24 Specialist Roles
-- 30 official role definitions
+One Asset Production Agent coordinates four sequential skills:
 
-Role definitions are separate from agent instances, sessions, and task assignments. See [Organization Design](docs/organization/organization-v1.md).
+1. **Design & Brief** — turns owner requests into production briefs and acceptance criteria.
+2. **Asset Creation** — sends the brief and generated prompt to an injected generation provider.
+3. **Asset Engineering** — validates formats, dimensions, metadata, and integrity.
+4. **Quality Assurance** — runs automated checks and prepares independent visual review.
 
-## Architecture and governance
+The owner retains final approval before an asset can be accepted or released.
+Skills are capabilities executed by the same agent; they are not separate,
+always-running agents.
 
-- [System architecture](docs/architecture/system-overview.md)
-- [Module boundaries](docs/architecture/module-boundaries.md)
-- [Technical decisions](docs/decisions/technical-decision-records.md)
-- [Controlled autonomy and security](docs/security/controlled-autonomy.md)
-- [Design system](docs/architecture/design-system.md)
+## Vendrith asset standards
+
+Production work must preserve separate V1–V5 asset versions, authentic provenance,
+per-asset rights review, automated and independent visual QA, owner approval,
+SHA256 integrity records, and archive history. CC BY 4.0 authorization must not
+be asserted without supporting rights evidence.
 
 ## Requirements
 
-- Node.js 24 (the version used by CI)
+- Node.js 24
 - npm
 
 ## Local development
 
-1. Install dependencies: `npm ci`
-2. Copy `.env.example` to `.env.local` only when local environment variables are needed.
-3. Start the development server: `npm run dev`
-4. Open http://localhost:3000
+1. Install dependencies with npm ci.
+2. Start the development server with npm run dev.
+3. Open http://localhost:3000.
 
 ## Quality and testing
 
-Run the complete local verification gate:
-
-```bash
-npm run verify
-```
-
-Individual commands:
-
-- `npm run check` — formatting, lint, and type-check
-- `npm run test` — unit/component tests
-- `npm run test:watch` — watch mode for unit/component tests
-- `npm run test:e2e` — Playwright browser tests
-- `npm run build` — production build
-- `npm audit --audit-level=low` — dependency audit
-
-See [Testing and CI Foundation](docs/engineering/testing.md) and [Code Quality Standards](docs/engineering/code-quality.md) for details.
+Run npm run verify for formatting, lint, type-check, unit tests, browser E2E tests,
+production build, and dependency audit. Playwright Chromium must be installed in
+the environment before browser tests can run.
 
 ## Safety boundaries
 
-Do not connect Production services or perform deployments without explicit owner approval. Keep Local, Non-Production, and Production credentials separate. Never commit real secrets. Automated tests must not target hosted Production or Non-Production services.
+The owner retains final authority. Do not connect hosted services, deploy, publish,
+delete assets, change sensitive permissions, or incur unapproved paid spend without
+explicit owner approval. Keep credentials server-side and never commit real secrets.
